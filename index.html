@@ -1027,12 +1027,12 @@ body:not([data-view="calculator"]) header p.subtitle { display: none; }
 /* What changes after the exchange: three short facts, never a table. */
 .path-facts { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .path-fact {
-  display: flex; gap: 10px; align-items: baseline;
+  display: flex; flex-direction: column; gap: 2px; align-items: center; text-align: center;
   padding: 9px 12px; border-radius: 10px; background: var(--surface-inset);
   font-size: 0.9rem; line-height: 1.4;
 }
 .path-fact strong { flex: none; min-width: 7.5em; color: var(--text-secondary); font-weight: 600; }
-.fact-important { display: flex; gap: 6px; align-items: flex-start; margin-top: 6px; font-weight: 600; color: var(--text-primary); }
+.fact-important { display: flex; gap: 6px; align-items: flex-start; justify-content: center; text-align: left; margin-top: 6px; font-weight: 600; color: var(--text-primary); }
 .fact-important .imp-icon { flex: none; display: inline-flex; color: #b42318; margin-top: 1px; }
 .path-fine { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5; border-left: 3px solid var(--illo-highlight); padding: 2px 0 2px 10px; }
 
@@ -1048,7 +1048,6 @@ body:not([data-view="calculator"]) header p.subtitle { display: none; }
   .flow-arrow { flex-direction: column; width: 104px; padding: 0 2px; }
   .flow-arrow svg { transform: none; }
   .path-facts { grid-template-columns: repeat(3, 1fr); }
-  .path-fact { flex-direction: column; gap: 2px; }
   .path-fact strong { min-width: 0; }
 }
 
@@ -1977,7 +1976,7 @@ const EXCHANGE_PATHS = [
     facts: [
       { k: "Who manages",  v: "The REIT's management team" },
       { k: "Your control", v: "None; you hold partnership units" },
-      { k: "What's next",  v: "You can hold REIT shares as long as you choose, selling REIT shares will realize capital gains.",
+      { k: "What's next",  v: "You can hold OP units as long as you choose. Converting to REIT shares or redeeming for cash is a taxable event.",
         important: "Investors can no longer do additional 1031 exchanges of any type after a 721 UPREIT." },
     ],
     fine: "After a 721 you hold operating partnership (OP) units, not REIT shares. They can usually be converted to REIT shares or redeemed for cash later, and that conversion is a taxable event; converting in batches can spread the tax over several years. Once in the UPREIT, further 1031 exchanges are generally no longer available. Whether, and when, a DST is contributed to an UPREIT is typically the sponsor's decision, not a guarantee.",
