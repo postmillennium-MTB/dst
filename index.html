@@ -1867,7 +1867,7 @@ const PMR_ORIGINS = [
 // this file's own URL (correct for a standalone or local copy). Set it to the
 // wrapper's URL and the copy button will hand out the site link instead, with
 // the scenario hash appended.
-const PMR_WRAPPER_URL = null;
+const PMR_WRAPPER_URL = "https://www.postmillenniumrenaissance.com/dst/";
 
 // Printed at the top of every "Projected results" printout, ahead of the
 // footer disclaimer. Plain and prominent because a printout travels without
@@ -4520,10 +4520,9 @@ copyLinkBtnEl.addEventListener("click", async () => {
     copyLinkHintEl.textContent = "Copied — that link reopens this exact scenario.";
   } catch (err) {
     // Clipboard access needs a secure context and, in an iframe, clipboard-write
-    // permission. When it's refused, put the link in the address bar instead so
-    // it can still be copied by hand rather than failing silently.
-    try { history.replaceState(null, "", hash); } catch (e2) { /* nothing further to fall back to */ }
-    copyLinkHintEl.textContent = "Couldn't reach the clipboard — the link is in your address bar, copy it from there.";
+    // permission. When it's refused, show the link in a box so it can still be
+    // copied by hand. (Not the address bar: in the frame that belongs to the site page.)
+    window.prompt("Copy this link:", link);
   }
   setTimeout(() => { copyLinkHintEl.textContent = defaultHint; }, COPY_FEEDBACK_MS);
 });
