@@ -159,7 +159,11 @@ Never change a category `code` or a URL key once shipped, because that breaks ev
 
 ## License and attribution
 
-Built by Post Millennium Renaissance. No license file has been added to this repository yet.
+Built by Post Millennium Renaissance.
+
+© 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered.
+
+Code, data, studies and images by others stay with their owners, under their own licenses. See [LICENSE](LICENSE).
 
 ## Contact and corrections
 
